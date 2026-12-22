@@ -39,17 +39,18 @@ const INFO={
   first:"Hussein", middle:"", last:"Saleh",
   job:"Warehouse Supervisor",
   company:"OTANTIK Levantine Cuisine",
-  phone:"+9647506629529",
+  phone:"+9647760319900",      // Call button
+  whatsapp:"+9647506629529",   // WhatsApp button
   email:"hussein.saleh@levantgroup.co",
   website:"levantgroup.co"
 };
 // =======================
-const $=i=>document.getElementById(i),P=INFO.phone.replace(/[^+\d]/g,"");
+const $=i=>document.getElementById(i),P=INFO.phone.replace(/[^+\d]/g,""),A=INFO.whatsapp.replace(/[^+\d]/g,"");
 $("n").textContent=INFO.name;$("j").textContent=INFO.job;$("o").textContent=INFO.company;
 function set(i,t,u){$(i).querySelector("small").textContent=t;if(u)$(i).href=u}
 set("tel",P||"Phone number to be added",P&&"tel:"+P);
-set("wa",P||"Phone number to be added",P&&"https://wa.me/"+P.replace("+",""));
+set("wa",A,"https://wa.me/"+A.replace("+",""));
 set("em",INFO.email,"mailto:"+INFO.email);set("web",INFO.website,"https://"+INFO.website);
-$("s").onclick=()=>{const v=["BEGIN:VCARD","VERSION:3.0","N:"+INFO.last+";"+INFO.first+";"+INFO.middle+";Eng.;","FN:"+INFO.name,"ORG:"+INFO.company,"TITLE:"+INFO.job,P&&"TEL;TYPE=CELL:"+P,"EMAIL:"+INFO.email,"URL:https://"+INFO.website,"END:VCARD"].filter(Boolean).join("\r\n");
+$("s").onclick=()=>{const v=["BEGIN:VCARD","VERSION:3.0","N:"+INFO.last+";"+INFO.first+";"+INFO.middle+";Eng.;","FN:"+INFO.name,"ORG:"+INFO.company,"TITLE:"+INFO.job,"TEL;TYPE=CELL,PREF:"+P,A!==P&&"TEL;TYPE=CELL:"+A,"EMAIL:"+INFO.email,"URL:https://"+INFO.website,"END:VCARD"].filter(Boolean).join("\r\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download="hussein-saleh.vcf";a.click()};
 </script></body></html>
